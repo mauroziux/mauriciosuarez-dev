@@ -4,7 +4,7 @@ description: "How to combine memory, current rules and evidence so an agent does
 lang: "en"
 routeSlug: "agent-memory-current-decisions"
 tags: ["ai-integration", "architecture", "security", "operations"]
-publishedDate: 2026-10-10
+publishedDate: 2026-12-25
 draft: false
 ogImage: "/articles/agent-memory-current-decisions/cover-en-ee5547e7c84c.png"
 ---
@@ -141,6 +141,8 @@ This method does not guarantee an absence of errors. Nor does it establish savin
 A founder does not need to choose a memory technology merely because an agent seems to remember more. They need to know which decisions they can entrust to it and what evidence they can review when something does not add up.
 
 A builder needs concrete responsibilities: maintained references, scoped observations and permissions that do not depend on a retrieved phrase sounding convincing.
+
+This is not only theory for me. In [pi-harness, my coding harness](/en/writing/harness-agentes-cierre-verificado/#team-memory-lives-in-durable-objects), team memory lives in one Durable Object per repository, so a session does not start from scratch. That article explains *where* memory is stored; this one proposes *when* to trust what is stored.
 
 Memory can help work continue. Documentation can preserve intent and boundaries. Evidence can check a state. None automatically replaces the others.
 
