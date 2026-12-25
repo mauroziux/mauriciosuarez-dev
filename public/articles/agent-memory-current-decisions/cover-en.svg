@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Three responsibilities in agent context: memory for history, rules for approved boundaries and evidence for observations. Proposed framework, not a benchmark.">
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#17202B" stroke-opacity=".035"/></pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#E8EDF3"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect x="60" y="66" width="6" height="210" rx="3" fill="#C41E3A"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="88" y="92" font-size="17" font-weight="700" letter-spacing="2" fill="#C41E3A">CONTEXT FOR AGENTS</text>
+    <text x="88" y="172" font-size="64" font-weight="700" fill="#17202B">Remembering isn't enough.</text>
+    <text x="88" y="226" font-size="24" fill="#4C596A">What still applies before acting?</text>
+    <text x="88" y="271" font-size="17" fill="#4C596A">The newest timestamp does not decide who has authority.</text>
+    <rect x="60" y="322" width="340" height="174" rx="12" fill="#F7F9FC" stroke="#A8B7C7"/>
+    <text x="82" y="357" font-size="18" font-weight="700" letter-spacing="1.3" fill="#C41E3A">MEMORY</text>
+    <text x="82" y="407" font-size="42" font-weight="700" fill="#17202B">History</text>
+    <text x="82" y="448" font-size="14" fill="#4C596A">Background and past decisions</text>
+    <rect x="430" y="322" width="340" height="174" rx="12" fill="#F7F9FC" stroke="#A8B7C7"/>
+    <text x="452" y="357" font-size="18" font-weight="700" letter-spacing="1.3" fill="#C41E3A">RULES</text>
+    <text x="452" y="407" font-size="42" font-weight="700" fill="#17202B">Authority</text>
+    <text x="452" y="448" font-size="14" fill="#4C596A">Approved boundaries for this case</text>
+    <rect x="800" y="322" width="340" height="174" rx="12" fill="#F7F9FC" stroke="#A8B7C7"/>
+    <text x="822" y="357" font-size="18" font-weight="700" letter-spacing="1.3" fill="#C41E3A">EVIDENCE</text>
+    <text x="822" y="407" font-size="42" font-weight="700" fill="#17202B">Observation</text>
+    <text x="822" y="448" font-size="14" fill="#4C596A">What was checked in this environment</text>
+    <line x1="60" y1="543" x2="1140" y2="543" stroke="#A8B7C7"/>
+    <text x="60" y="579" font-size="15" fill="#4C596A">Proposed framework · no agent evaluation</text>
+    <text x="1140" y="579" text-anchor="end" font-size="16" fill="#C41E3A">mauriciosuarez.dev</text>
+  </g>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="690" viewBox="0 0 600 690" role="img" aria-labelledby="title desc">
+  <title id="title">El entorno cambia; una nota puede quedarse atrás</title>
+  <desc id="desc">Ejemplo hipotético. El lunes se observa un conector no instalado. El miércoles alguien lo instala. El viernes se recupera la nota antigua. Antes de reinstalar, hay que comprobar el estado del entorno correcto.</desc>
+  <rect width="600" height="690" rx="16" fill="#E8EDF3"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="36" y="58" font-size="29" font-weight="700" fill="#17202B">El entorno cambia.</text>
+    <text x="36" y="98" font-size="25" fill="#17202B">La nota puede quedarse atrás.</text>
+    <text x="36" y="137" font-size="19" fill="#C41E3A">Ejemplo hipotético · no es un incidente real</text>
+    <path d="M70 207V516" fill="none" stroke="#C41E3A" stroke-width="3"/>
+    <circle cx="70" cy="227" r="10" fill="#C41E3A"/>
+    <circle cx="70" cy="365" r="10" fill="#C41E3A"/>
+    <circle cx="70" cy="503" r="10" fill="#C41E3A"/>
+    <path d="M94 276H560M94 414H560" stroke="#A8B7C7"/>
+    <text x="110" y="205" font-size="19" font-weight="700" fill="#C41E3A">LUNES · OBSERVACIÓN</text>
+    <text x="110" y="245" font-size="25" fill="#17202B">«El conector no está instalado»</text>
+    <text x="110" y="343" font-size="19" font-weight="700" fill="#C41E3A">MIÉRCOLES · CAMBIO</text>
+    <text x="110" y="383" font-size="25" fill="#17202B">Alguien instala el conector.</text>
+    <text x="110" y="481" font-size="19" font-weight="700" fill="#C41E3A">VIERNES · RECUPERACIÓN</text>
+    <text x="110" y="521" font-size="24" fill="#17202B">La sesión lee la nota del lunes.</text>
+    <rect x="36" y="580" width="528" height="76" rx="10" fill="#F7F9FC" stroke="#C41E3A"/>
+    <text x="60" y="611" font-size="23" font-weight="700" fill="#17202B">Antes de volver a instalar:</text>
+    <text x="60" y="642" font-size="22" fill="#17202B">comprobar el estado actual.</text>
+  </g>
+</svg>

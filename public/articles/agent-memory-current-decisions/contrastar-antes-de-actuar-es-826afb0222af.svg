@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="770" viewBox="0 0 600 770" role="img" aria-labelledby="title desc">
+  <title id="title">Contrastar antes de actuar</title>
+  <desc id="desc">Marco propuesto, no evaluado. Consultar la fuente vigente y el estado del entorno. Con evidencia pertinente y sin conflicto, decidir dentro del permiso aprobado. Si las fuentes se contradicen, resolver procedencia, alcance y aprobación. Si no se puede comprobar el estado, mantenerlo como desconocido: no significa ausente.</desc>
+  <rect width="600" height="770" rx="16" fill="#E8EDF3"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="36" y="58" font-size="29" font-weight="700" fill="#17202B">Contrastar antes de actuar.</text>
+    <text x="36" y="96" font-size="19" fill="#C41E3A">Marco propuesto · no evaluado</text>
+    <rect x="36" y="130" width="528" height="88" rx="10" fill="#F7F9FC" stroke="#C41E3A"/>
+    <text x="60" y="166" font-size="24" font-weight="700" fill="#17202B">Consultar la fuente vigente</text>
+    <text x="60" y="199" font-size="24" fill="#17202B">y el estado del entorno correcto.</text>
+    <text x="36" y="267" font-size="18" font-weight="700" letter-spacing="1" fill="#4C596A">POSIBLES RESULTADOS</text>
+    <path d="M58 302V656M58 332H88M58 484H88M58 636H88" stroke="#4C596A" stroke-width="2" fill="none"/>
+    <circle cx="58" cy="332" r="5" fill="#006B64"/>
+    <circle cx="58" cy="484" r="5" fill="#C41E3A"/>
+    <circle cx="58" cy="636" r="5" fill="#805500"/>
+    <text x="106" y="325" font-size="23" font-weight="700" fill="#17202B">Hay evidencia pertinente</text>
+    <text x="106" y="358" font-size="23" font-weight="700" fill="#17202B">y no hay conflicto.</text>
+    <text x="106" y="397" font-size="21" fill="#006B64">Decidir dentro del permiso aprobado.</text>
+    <path d="M106 425H560M106 577H560" stroke="#A8B7C7"/>
+    <text x="106" y="477" font-size="23" font-weight="700" fill="#17202B">Las fuentes se contradicen.</text>
+    <text x="106" y="516" font-size="21" fill="#4C596A">Resolver procedencia, alcance</text>
+    <text x="106" y="548" font-size="21" fill="#4C596A">y aprobación antes de decidir.</text>
+    <text x="106" y="629" font-size="23" font-weight="700" fill="#17202B">No se pudo comprobar el estado.</text>
+    <text x="106" y="668" font-size="21" fill="#805500">Desconocido no significa ausente.</text>
+    <text x="36" y="733" font-size="20" fill="#4C596A">Una observación no concede permisos nuevos.</text>
+  </g>
+</svg>
