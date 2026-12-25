@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="770" viewBox="0 0 600 770" role="img" aria-labelledby="title desc">
+  <title id="title">Check before acting</title>
+  <desc id="desc">Proposed framework, not evaluated. Check the current reference and the environment’s state. With relevant evidence and no conflict, decide within approved permissions. If the sources contradict each other, resolve provenance, scope and approval. If the state cannot be verified, keep it unknown: it does not mean absent.</desc>
+  <rect width="600" height="770" rx="16" fill="#E8EDF3"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="36" y="58" font-size="29" font-weight="700" fill="#17202B">Check before acting.</text>
+    <text x="36" y="96" font-size="19" fill="#C41E3A">Proposed framework · not evaluated</text>
+    <rect x="36" y="130" width="528" height="88" rx="10" fill="#F7F9FC" stroke="#C41E3A"/>
+    <text x="60" y="166" font-size="24" font-weight="700" fill="#17202B">Check the current reference</text>
+    <text x="60" y="199" font-size="24" fill="#17202B">and the right environment’s state.</text>
+    <text x="36" y="267" font-size="18" font-weight="700" letter-spacing="1" fill="#4C596A">POSSIBLE OUTCOMES</text>
+    <path d="M58 302V656M58 332H88M58 484H88M58 636H88" stroke="#4C596A" stroke-width="2" fill="none"/>
+    <circle cx="58" cy="332" r="5" fill="#006B64"/>
+    <circle cx="58" cy="484" r="5" fill="#C41E3A"/>
+    <circle cx="58" cy="636" r="5" fill="#805500"/>
+    <text x="106" y="325" font-size="23" font-weight="700" fill="#17202B">There is relevant evidence</text>
+    <text x="106" y="358" font-size="23" font-weight="700" fill="#17202B">and no conflict.</text>
+    <text x="106" y="397" font-size="21" fill="#006B64">Decide within approved permissions.</text>
+    <path d="M106 425H560M106 577H560" stroke="#A8B7C7"/>
+    <text x="106" y="477" font-size="23" font-weight="700" fill="#17202B">The sources contradict each other.</text>
+    <text x="106" y="516" font-size="21" fill="#4C596A">Resolve provenance, scope</text>
+    <text x="106" y="548" font-size="21" fill="#4C596A">and approval before deciding.</text>
+    <text x="106" y="629" font-size="23" font-weight="700" fill="#17202B">The state could not be verified.</text>
+    <text x="106" y="668" font-size="21" fill="#805500">Unknown does not mean absent.</text>
+    <text x="36" y="733" font-size="20" fill="#4C596A">An observation grants no new permissions.</text>
+  </g>
+</svg>
