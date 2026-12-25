@@ -5,17 +5,19 @@ lang: "es"
 routeSlug: "clairic-extraccion-tipada"
 tags: ["ia", "cloudflare", "llm", "integracion-ia"]
 ogImage: "/articles/clairic/hero-es.png"
-publishedDate: 2026-10-20
+publishedDate: 2026-12-25
 draft: false
 ---
 
-El 19 de octubre Cloudflare presentó Clairic. La pregunta que me dejó fue concreta: ¿reemplaza un OCR o es un LLM obligado a devolver un objeto validado con Zod?
+El 19 de octubre Cloudflare presentó Clairic en preview. La pregunta que me dejó fue concreta: ¿reemplaza un OCR o es un LLM obligado a devolver un objeto validado con Zod?
 
 Después de leer el [anuncio completo](https://blog.cloudflare.com/clairic-extraction-model/), la [documentación del modelo](https://developers.cloudflare.com/workers-ai/models/clairic/) y el [explainer de modelos de extracción](https://developers.cloudflare.com/workers-ai/concepts/extraction-models/), mi respuesta es: **no exactamente**. Puede absorber parte de la extracción visual, pero no es un OCR general; devuelve valores tipados sin generar texto, pero Zod sigue teniendo trabajo.
 
+> **Qué cambió desde el preview.** Escribí la primera versión en octubre. El 18 de noviembre [Cloudflare sacó Clairic de preview](https://blog.cloudflare.com/open-clairic/): `@cf/cloudflare/clairic` pasó a ser un modelo de 27B, y el de 9B que probé se movió a `@cf/cloudflare/clairic-flash`. Los dos tienen [pesos abiertos en Hugging Face](https://huggingface.co/Cloudflare/clairic) con licencia Apache-2.0. Cloudflare dice que el esquema de la API no cambió. El 9 de diciembre [subió el límite a 32 imágenes o páginas de PDF por petición y redujo la latencia](https://developers.cloudflare.com/changelog/post/2026-12-09-clairic-faster-more-images/). Actualicé las cifras de abajo; mis pruebas siguen siendo las de octubre.
+
 ## Qué es Clairic
 
-Clairic es un «modelo de extracción» System One, disponible en preview en Workers AI como `@cf/cloudflare/clairic`. La genealogía importa para entenderlo: hace un mes [TypeSafe presentó Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), el primer modelo System One de decisión — yo lo probé con el WhatsApp real de una empresa de limpieza y [escribí sobre eso](/es/articulos/typesafe-jev/). El 1 de octubre Cloudflare presentó sus modelos de decisión Clef y Clef-flash. Con Clairic extendió la idea un paso más: si un modelo puede *decidir* entre opciones sin generar texto, también puede *extraer valores* sin generar texto.
+Clairic es un «modelo de extracción» System One de Workers AI. Hay dos variantes: `@cf/cloudflare/clairic` (27B) y `@cf/cloudflare/clairic-flash` (9B), que es más rápida y más barata. La genealogía importa para entenderlo: hace un mes [TypeSafe presentó Jev](https://typesafe.ai/blog/introducing-system-one-models-and-jev), el primer modelo System One de decisión — yo lo probé con el WhatsApp real de una empresa de limpieza y [escribí sobre eso](/es/articulos/typesafe-jev/). El 1 de octubre Cloudflare presentó sus modelos de decisión Clef y Clef-flash. Con Clairic extendió la idea un paso más: si un modelo puede *decidir* entre opciones sin generar texto, también puede *extraer valores* sin generar texto.
 
 La diferencia entre decidir y extraer es simple pero clave. Un modelo de decisión responde preguntas cuyas respuestas puedes listar de antemano («¿es urgente: sí, no, quizá?»). Pero muchísimas preguntas de datos reales no tienen lista posible: «¿cuál es el total de la factura?», «¿cuántos días de mora lleva?», «¿cuánto costará la reparación?». Esas hoy terminan en un LLM con prompt de salida estructurada. Para eso es Clairic.
 
@@ -27,7 +29,7 @@ La diferencia entre decidir y extraer es simple pero clave. Un modelo de decisi�
 
 ## Cómo funciona una petición
 
-No hay prompt que redactar ni texto de respuesta que parsear. Mandas un `state` (el texto a leer, más hasta cuatro imágenes opcionales) y un mapa de `fields`: cada campo tiene nombre, tipo e instrucciones en lenguaje natural. Los tipos disponibles son `text`, `number`, `date`, `time`, `datetime`, `duration`, `list`, `estimate` y `forecast`.
+No hay prompt que redactar ni texto de respuesta que parsear. Mandas un `state` (el texto a leer, más hasta 32 imágenes o páginas de PDF opcionales) y un mapa de `fields`: cada campo tiene nombre, tipo e instrucciones en lenguaje natural. Los tipos disponibles son `text`, `number`, `date`, `time`, `datetime`, `duration`, `list`, `estimate` y `forecast`.
 
 El ejemplo de la propia documentación —una factura en texto plano— pide número de factura, fecha de vencimiento, total, contactos, un número de orden de compra que no existe y una estimación de días hasta el pago. La respuesta viene así:
 
@@ -47,11 +49,11 @@ Hay tres detalles de diseño aquí que un LLM con JSON schema no te da:
 2. **`null` cuando estima que falta un dato.** La factura no tiene número de orden de compra. Clairic devuelve `value: null` con `p_null: 1`, y expone por separado `guess: "INV-2291"`, un candidato equivocado. La aplicación puede conservar `null` como valor operativo en vez de aceptar ese candidato plausible solo porque pasa la validación.
 3. **Señales de incertidumbre según el campo.** Los valores extraídos o calculados incluyen `confidence` y `p_null`; estimates y forecasts devuelven distribuciones. La documentación recomienda usar esas señales para decidir qué automatizar y qué mandar a revisión humana.
 
-También computa: en su ejemplo del email de un cliente, el total pagado (`$649 + $52.10 = $701.10`) no aparece escrito en ninguna parte — Clairic lo suma en la misma pasada, igual que los días transcurridos desde la entrega (11, restado de dos fechas del texto). Y porque no genera tokens, la facturación es solo por entrada: **$0.10 por millón de tokens de entrada, cero por salida**, con respuestas típicamente bajo un segundo y contexto de 65.536 tokens. Pedir treinta campos puede costar aproximadamente lo mismo que pedir tres mientras el conjunto quepa en una pasada; si no, el servicio lo divide en varias pasadas paralelas.
+También computa: en su ejemplo del email de un cliente, el total pagado (`$649 + $52.10 = $701.10`) no aparece escrito en ninguna parte — Clairic lo suma en la misma pasada, igual que los días transcurridos desde la entrega (11, restado de dos fechas del texto). Y porque no genera tokens, la facturación es solo por entrada: **$0.24 por millón de tokens de entrada con Clairic y $0.10 con Clairic-flash, cero por salida**, con contexto de 65.536 tokens (cada imagen o página consume parte de ese contexto). En el preview las respuestas solían tardar menos de un segundo; el 9 de diciembre Cloudflare informó otra reducción de la latencia mediana. Pedir treinta campos puede costar aproximadamente lo mismo que pedir tres mientras el conjunto quepa en una pasada; si no, el servicio lo divide en varias pasadas paralelas.
 
 ## Qué pasó en mis primeras pruebas
 
-Hice tres llamadas reales a `@cf/cloudflare/clairic` en Workers AI con entradas inventadas en inglés; no usé conversaciones de clientes. Es una prueba de humo pequeña, no un benchmark.
+En octubre hice tres llamadas reales a `@cf/cloudflare/clairic` en Workers AI con entradas inventadas en inglés. Entonces ese endpoint servía el modelo de 9B, que hoy es `clairic-flash`: no he repetido las pruebas con el de 27B. No usé conversaciones de clientes; no usé conversaciones de clientes. Es una prueba de humo pequeña, no un benchmark.
 
 - **Factura:** «Invoice INV-2044. Issued 2026-10-17. Subtotal EUR 120.00; VAT EUR 24.00; total EUR 144.00. Purchase order number not present.» Clairic devolvió bien número, fecha e importe. Para la orden de compra ausente dio `value: null` y `p_null` ≈ 1, pero también `guess: "INV-2044"` con confianza 0,76: un candidato incorrecto separado del valor operativo.
 - **Solicitud explícita:** «Could you book a deep clean on Friday 30 October 2026 at 10:30? It is a 2-bedroom, 1-bathroom apartment.» Devolvió fecha, hora, servicio y habitaciones correctos; la API reportó dos pasadas y cero tokens de salida.
@@ -63,7 +65,7 @@ La conclusión de esta muestra diminuta es concreta, no estadística: **no uses 
 
 **Parcialmente, y por absorción de la cadena completa, no por ser un OCR mejor.**
 
-Un OCR transcribe: imagen → texto completo. Clairic admite hasta cuatro imágenes, pero no devuelve una transcripción completa — devuelve solo los campos tipados que pediste. En su ejemplo con una foto real de un recibo torcido y poco legible, extrajo número de orden, fecha, cantidades, precios y propina; las confianzas del número de orden y la fecha fueron 0.776 y 0.831, y el descuento inexistente volvió `null`. Cloudflare publicó una sola imagen de demo, así que esto es ilustrativo, no un benchmark de OCR.
+Un OCR transcribe: imagen → texto completo. Clairic admite hasta 32 imágenes o páginas de PDF, pero no devuelve una transcripción completa — devuelve solo los campos tipados que pediste. En su ejemplo con una foto real de un recibo torcido y poco legible, extrajo número de orden, fecha, cantidades, precios y propina; las confianzas del número de orden y la fecha fueron 0.776 y 0.831, y el descuento inexistente volvió `null`. Cloudflare publicó una sola imagen de demo, así que esto es ilustrativo, no un benchmark de OCR.
 
 La distinción práctica:
 
@@ -100,13 +102,13 @@ En [Mantto](/es/proyectos/mantto/) los proveedores mandan cotizaciones como PDF 
 
 Honestidad de método: estas llamadas fueron texto sintético y no prueban cómo se comportará Clairic con datos reales. Usé un token temporal limitado a Workers AI y confirmé su revocación al terminar. Las afirmaciones sobre imágenes y las cifras de benchmark de Cloudflare siguen basadas en sus materiales oficiales, no en pruebas mías. Antes de mover un parseo de producción haría una evaluación ciega con datos autorizados, etiquetas independientes y comparación contra el pipeline actual.
 
-## Los límites que Cloudflare admite
+## Los límites que siguen importando
 
-- **La aritmética multi-paso aún no.** Sumas de uno o dos pasos parecen confiables; cadenas largas y agregar muchas filas de una tabla, no. Su recomendación textual: que Clairic prediga el valor y el código haga la matemática.
+- **La aritmética multi-paso, con cautela.** En el preview, Cloudflare avisaba de que las cadenas largas y las sumas de muchas filas no eran fiables, y recomendaba que el código hiciera la matemática. El anuncio de noviembre menciona cabezales entrenados para «aritmética explícita», pero no publica una evaluación de cadenas largas. Yo seguiría haciendo las sumas en código.
 - **Las estimaciones necesitan evidencia.** Sin comparables ni historia en el input, la estimación pierde especificidad.
 - **La calibración se midió, no se garantiza.** Los intervalos pueden quedar estrechos en datos no familiares.
 - **El forecasting es básico.** En su prueba de 21 días con datos de la TSA acertó con 3,3% de error medio y 17/21 días dentro del intervalo del 80% — pero falló el fin de semana de Columbus Day, porque los eventos que la serie no muestra no existen para el modelo.
-- **Los pesos abiertos son «pronto», sin fecha.** Hoy solo existe el endpoint hospedado.
+- **Los pesos abiertos no traen el mismo servicio.** Las fichas de Hugging Face describen un helper local limitado a cuatro imágenes o páginas; el límite de 32 es del endpoint de Workers AI. Si lo ejecutas tú, hay que medir de nuevo latencia, coste y precisión.
 
 ## La pregunta correcta
 
@@ -116,4 +118,4 @@ Kahneman al fondo, como siempre en esta historia: Sistema 1 para lo rápido y ti
 
 ---
 
-*Fuentes: [anuncio en el blog de Cloudflare](https://blog.cloudflare.com/clairic-extraction-model/) (19-oct-2026, Alex Reneau, Michelle Chen y Kevin Flansburg), [documentación del modelo](https://developers.cloudflare.com/workers-ai/models/clairic/), [explainer de modelos de extracción](https://developers.cloudflare.com/workers-ai/concepts/extraction-models/) y [changelog de Workers AI](https://developers.cloudflare.com/changelog/post/2026-10-19-clairic-workers-ai/). Incluye tres pruebas exploratorias con texto sintético; no es un benchmark ni prueba la precisión con datos reales o imágenes. Mi experiencia previa con Jev: [«El modelo de IA que no sabe escribir»](/es/articulos/typesafe-jev/).*
+*Fuentes: [anuncio en el blog de Cloudflare](https://blog.cloudflare.com/clairic-extraction-model/) (19-oct-2026, Alex Reneau, Michelle Chen y Kevin Flansburg), [documentación del modelo](https://developers.cloudflare.com/workers-ai/models/clairic/), [explainer de modelos de extracción](https://developers.cloudflare.com/workers-ai/concepts/extraction-models/) [changelog de Workers AI](https://developers.cloudflare.com/changelog/post/2026-10-19-clairic-workers-ai/), [anuncio de la versión con pesos abiertos](https://blog.cloudflare.com/open-clairic/) (18-nov-2026), [changelog del 9 de diciembre](https://developers.cloudflare.com/changelog/post/2026-12-09-clairic-faster-more-images/) y fichas de [Clairic](https://huggingface.co/Cloudflare/clairic) y [Clairic-flash](https://huggingface.co/Cloudflare/clairic-flash) en Hugging Face. Incluye tres pruebas exploratorias con texto sintético, hechas en octubre con el modelo de 9B; no es un benchmark ni prueba la precisión con datos reales o imágenes. Mi experiencia previa con Jev: [«El modelo de IA que no sabe escribir»](/es/articulos/typesafe-jev/).*
