@@ -1,0 +1,29 @@
+[
+  {
+    "objectID": "49945933",
+    "title": "Agents don't need memory, they need documentation",
+    "url": "https://liao.gg/blog/agents-dont-need-memory",
+    "created_at": "2026-10-03T17:03:37Z",
+    "points": 384,
+    "num_comments": 310,
+    "checkedAt": "2026-10-09T09:21:59.588712+00:00"
+  },
+  {
+    "objectID": "49996259",
+    "title": "Docker Agent",
+    "url": "https://github.com/docker/docker-agent",
+    "created_at": "2026-10-07T17:48:38Z",
+    "points": 300,
+    "num_comments": 139,
+    "checkedAt": "2026-10-09T09:21:59.871940+00:00"
+  },
+  {
+    "objectID": "49968105",
+    "title": "OpenAI \"rogue\" agent activities found on Wikimedia projects",
+    "url": "https://diff.wikimedia.org/2026/10/05/openai-rogue-agent-activities-found-on-wikimedia-projects/",
+    "created_at": "2026-10-05T17:53:35Z",
+    "points": 304,
+    "num_comments": 202,
+    "checkedAt": "2026-10-09T09:22:00.144575+00:00"
+  }
+]

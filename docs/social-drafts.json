@@ -1,0 +1,62 @@
+[
+  {
+    "article": "modelo-entiende-codigo-decide-permiso-es.md",
+    "linkedin_article": "modelo-entiende-codigo-decide-permiso-en.md",
+    "images": {
+      "linkedin": {
+        "id": "c8c636cd-f2ff-49b4-86b2-d199ddace5ca",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/07/6152da916eb32600bd11eed54ca41b3d.png",
+        "alt": "An apartment-cleaning request receives the wrong hiring label and ends in a fixed rejection. Anonymous illustration: interpreting intent does not authorize an action.",
+        "source": "public/articles/modelo-entiende-codigo-decide-permiso/servicio-confundido-empleo-en.svg"
+      },
+      "x": {
+        "id": "a6502216-f65e-4446-bb64-38bc24b45595",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/07/1faefa2691c33448e79a84f373e18524.png",
+        "alt": "Una solicitud de limpieza de apartamentos recibe una etiqueta errónea de empleo y termina en un rechazo fijo. Ilustración anónima: interpretar una intención no autoriza a actuar.",
+        "source": "public/articles/modelo-entiende-codigo-decide-permiso/servicio-confundido-empleo-es.svg"
+      }
+    },
+    "linkedin": "A property manager asked for recurring cleaning for their apartments. The bot replied: “No vacancies.”\n\nI found this while reviewing MaltaClean. The model's own explanation recognized a cleaning enquiry, but an employment label triggered a fixed rejection.\n\nThe dangerous part wasn't just getting the classification wrong. It was treating a classification as permission to act.\n\nI now separate four responsibilities:\n\n• The model interprets what the person seems to want.\n• Code checks permissions, ownership and current state.\n• The canonical adapter executes with validation and deduplication.\n• A person takes ownership when certainty or authority is missing.\n\nRecognizing “I want to cancel” doesn't prove who owns the booking. Recognizing “I've paid” doesn't verify a payment either.\n\nA classification is a hypothesis, not a credential. Rules still matter; they just shouldn't have to guess what a conversation means.\n\nThe failure and the design decisions that followed:\n{article_url}",
+    "x_article": true
+  },
+  {
+    "article": "modelos-baratos-no-migrar-es.md",
+    "linkedin_article": "modelos-baratos-no-migrar-en.md",
+    "images": {
+      "linkedin": {
+        "id": "c39fd1bd-ca37-468a-afa8-e355d6287ed6",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/07/6ee1451661674b247acf4ffe38cfc7b9.png",
+        "alt": "Internal test on August 7, 2026: eight cases per model. Joint JSON, decision and category matches: Llama 4 Scout 4/8, Mistral Small 3.1 3/8, Llama 3.3 70B 2/8 and GPT-OSS 20B 1/8. Small test, not a production error rate.",
+        "source": "public/articles/modelos-baratos-no-migrar/benchmark-clasificador-en.svg"
+      },
+      "x": {
+        "id": "66f6f11b-d001-4592-9ac0-101229f75709",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/07/2153302a452f29bd7a6fb7c5457b19a2.png",
+        "alt": "Prueba interna del 7 de agosto de 2026: ocho casos por modelo. Aciertos conjuntos de JSON, decisión y categoría: Llama 4 Scout 4/8, Mistral Small 3.1 3/8, Llama 3.3 70B 2/8 y GPT-OSS 20B 1/8. Muestra pequeña, no tasa de error de producción.",
+        "source": "public/articles/modelos-baratos-no-migrar/benchmark-clasificador-es.svg"
+      }
+    },
+    "linkedin": "We tested cheaper models and decided not to migrate.\n\nFor MaltaClean's classifier, the proposal was attractive: fewer providers and a lower estimated cost per call with Workers AI.\n\nBut in an internal eight-case test, the strongest candidate got the format, decision and category right together in four cases. Another returned valid JSON in all eight, yet passed that combined measure in only three.\n\nWe also tried strict schemas. The JSON improved; the judgment didn't.\n\nOne test case needed an operator. Three of the four comparable candidates chose an automatic reply instead. No customer received those replies: this was an evaluation, not production traffic.\n\nEight examples cannot estimate a production error rate or certify reliability. They did expose enough risk not to promote that configuration. We hadn't demonstrated net savings with actual bills either.\n\nBefore reconsidering the migration, I'd want candidates and incumbents tested on the same cases, more risk-sensitive decisions, and cost per valid turn—including retries and escalations.\n\nThis wasn't a veto on cheaper models. It was a decision about what we'd actually tested.\n\nThe evaluation and its limits:\n{article_url}",
+    "x_article": true
+  },
+  {
+    "article": "endpoint-29-seconds-es.md",
+    "linkedin_article": "endpoint-29-seconds-en.md",
+    "images": {
+      "linkedin": {
+        "id": "8d55d036-743b-4ef9-82c7-d778aaead296",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/07/f70be879264cfb96854c2ec2efbff0b7.png",
+        "alt": "Mantto postmortem: the endpoint went from about 29 seconds to under 500 ms by separating the state change from the report, PDF, emails and survey. Internal production measurement, not a general benchmark.",
+        "source": "public/articles/endpoint-29-seconds/hero-29s-en.svg"
+      },
+      "x": {
+        "id": "a95de3cd-9ce6-4394-a09e-f6cafb8102f1",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/07/5b1c57eeb9ba649ffbcf40d39e47f521.png",
+        "alt": "Postmortem de Mantto: el endpoint pasó de unos 29 segundos a menos de 500 ms al separar el cambio de estado del reporte, PDF, correos y encuesta. Medición interna de producción, no benchmark general.",
+        "source": "public/articles/endpoint-29-seconds/hero-29s-es.svg"
+      }
+    },
+    "linkedin": "A Mantto endpoint took about 29 seconds to respond. Nobody complained: “It's generating the report” seemed like a reasonable explanation.\n\nThe button only needed to mark a maintenance request as completed. But the same request also ran the AI report, PDF generation, emails and satisfaction survey.\n\nThe less obvious bottleneck was inside the emails. Attaching roughly ten photos for two recipients meant about twenty sequential R2 downloads inside the mailables' build() method. All before returning the HTTP response.\n\nI separated the state change from its consequences:\n\n• In the request: the guarded transition, transaction and lockForUpdate.\n• On the queue: the report and notifications, in independent jobs.\n\nNot chained: if the report fails, the essential email shouldn't wait for an optional PDF. And if Redis fails after the state is saved, that's a reconciliation incident—not a 500 that makes the user think the maintenance request is still pending.\n\nResponse time went from about 29 seconds to under 500 ms in our internal production log. That's not a general benchmark: the work still existed, but it no longer blocked confirmation.\n\nThe autopsy and the Laravel traps that followed:\n{article_url}",
+    "x_article": true
+  }
+]

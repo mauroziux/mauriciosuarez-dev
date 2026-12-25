@@ -1,0 +1,135 @@
+{
+  "scope": "Qualitative narrative audit; not a ranking, causal experiment or viral prediction",
+  "audience": "Mixed business/engineering readership, accessible opening",
+  "limitations": [
+    "Convenience sample; author following, topic, paid promotion, post age and format are not controlled.",
+    "LinkedIn engagement is not impressions or website visits.",
+    "X metrics come from a public mirror and may be cached.",
+    "Root metrics only; exclude all replies/comments from counters."
+  ],
+  "posts": [
+    {
+      "id": "LI1",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/posts/addyosmani_ai-programming-softwareengineering-activity-7453141046546538496-zmQD",
+      "author": "Addy Osmani",
+      "publishedAt": "2026-04-23T18:01:38.132Z",
+      "observedOn": "2026-10-07",
+      "observedAt": "2026-10-07T21:21:19.286Z",
+      "evidence": "Original public post JSON-LD; root InteractionCounter, not comment reactions",
+      "metrics": {
+        "reactions": 246,
+        "comments": 28
+      },
+      "impressions": null
+    },
+    {
+      "id": "LI2",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/posts/addyosmani_ai-programming-softwareenineering-activity-7455141322228928513-3axd",
+      "author": "Addy Osmani",
+      "publishedAt": "2026-04-29T06:30:01.025Z",
+      "observedOn": "2026-10-07",
+      "observedAt": "2026-10-07T21:21:23.675Z",
+      "evidence": "Original public post JSON-LD; root InteractionCounter, not comment reactions",
+      "metrics": {
+        "reactions": 2217,
+        "comments": 100
+      },
+      "impressions": null
+    },
+    {
+      "id": "LI3",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/posts/gergelyorosz_the-positive-thing-about-ai-tooling-going-activity-7363993451392049155--Dc6",
+      "author": "Gergely Orosz",
+      "publishedAt": "2025-08-20T18:00:55.177Z",
+      "observedOn": "2026-10-07",
+      "observedAt": "2026-10-07T21:21:27.880Z",
+      "evidence": "Original public post JSON-LD; root InteractionCounter, not comment reactions",
+      "metrics": {
+        "reactions": 1212,
+        "comments": 76
+      },
+      "impressions": null
+    },
+    {
+      "id": "LI4",
+      "platform": "linkedin",
+      "url": "https://www.linkedin.com/posts/gergelyorosz_so-much-talk-about-using-ai-coding-to-generate-activity-7371822241673662466-Qk9f",
+      "author": "Gergely Orosz",
+      "publishedAt": "2025-09-11T08:29:44.228Z",
+      "observedOn": "2026-10-07",
+      "observedAt": "2026-10-07T21:21:31.084Z",
+      "evidence": "Original public post JSON-LD; root InteractionCounter, not comment reactions",
+      "metrics": {
+        "reactions": 830,
+        "comments": 73
+      },
+      "impressions": null
+    },
+    {
+      "id": "LI5",
+      "platform": "linkedin",
+      "url": "https://es.linkedin.com/posts/midudev_hoy-se-celebra-la-velada-iv-estoy-muy-feliz-activity-7217873651151360000-1ETn",
+      "author": "Miguel Angel Durán García",
+      "publishedAt": "2024-07-13T12:53:00.012Z",
+      "observedOn": "2026-10-07",
+      "observedAt": "2026-10-07T21:21:34.137Z",
+      "evidence": "Original public post JSON-LD; root InteractionCounter, not comment reactions",
+      "metrics": {
+        "reactions": 1471,
+        "comments": 28
+      },
+      "impressions": null
+    },
+    {
+      "id": "X1",
+      "platform": "x",
+      "url": "https://nitter.jaydenha.uk/karpathy/status/2004607146781278521",
+      "author": "Andrej Karpathy",
+      "publishedAtDisplay": "Dec 26, 2025 · 5:36 PM UTC",
+      "observedAt": "2026-10-07T21:08:46.909Z",
+      "evidence": "Secondary Nitter mirror; freshness and X-primary counters not independently verified",
+      "metrics": {
+        "comment": 2563,
+        "retweet": 7322,
+        "heart": 55301,
+        "views": 17083556
+      },
+      "impressionsVerifiedOnX": false
+    },
+    {
+      "id": "X2",
+      "platform": "x",
+      "url": "https://nitter.jaydenha.uk/bcherny/status/2007179832300581177",
+      "author": "Boris Cherny",
+      "publishedAtDisplay": "Jan 2, 2026 · 7:58 PM UTC",
+      "observedAt": "2026-10-07T21:08:49.871Z",
+      "evidence": "Secondary Nitter mirror; freshness and X-primary counters not independently verified",
+      "metrics": {
+        "comment": 1310,
+        "retweet": 6940,
+        "heart": 54223,
+        "views": 8230467
+      },
+      "impressionsVerifiedOnX": false
+    },
+    {
+      "id": "X3",
+      "platform": "x",
+      "url": "https://nitter.jaydenha.uk/bcherny/status/2017742741636321619",
+      "author": "Boris Cherny",
+      "publishedAtDisplay": "Jan 31, 2026 · 11:32 PM UTC",
+      "observedAt": "2026-10-07T21:08:54.847Z",
+      "evidence": "Secondary Nitter mirror; freshness and X-primary counters not independently verified",
+      "metrics": {
+        "comment": 909,
+        "retweet": 5757,
+        "heart": 50373,
+        "views": 9243456
+      },
+      "impressionsVerifiedOnX": false
+    }
+  ]
+}
