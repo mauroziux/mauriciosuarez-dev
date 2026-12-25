@@ -15,3 +15,9 @@ Thumbs.db
 .env
 .env.*
 /.preview/
+# Local Pi runtime state
+.atl/
+/.pi/
+
+# Python bytecode
+__pycache__/

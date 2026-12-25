@@ -1,0 +1,22 @@
+[
+  {
+    "article": "gusanos-ia-en-casa-es.md",
+    "linkedin_article": "gusanos-ia-en-casa-en.md",
+    "x_article": true,
+    "linkedin": "Anthropic ran a 26-billion-parameter AI model across 15 cheap Android streaming boxes.\n\nAbout US$55 per box. 4 GB of RAM each. Together: 0.39 tokens (text fragments) per second.\n\nPainfully slow for a chatbot. Not, by itself, a reason to dismiss a security risk.\n\nBut the researchers did NOT demonstrate a self-contained AI worm spreading through real homes.\n\nThere were two separate experiments:\n\n\u2022 Physical devices: the 15 boxes ran Gemma4-26B-A4B through distributed inference.\n\n\u2022 Propagation: eight isolated Android emulators had Android's debugging interface (ADB) deliberately open without authentication. GLM-5.2, served from an external inference server, coordinated the setup of Llama3.1-8B on new nodes. The harness then started the next agent instance.\n\nThat second evaluation reached 8/8 nodes in four of five attempts, and 7/8 in the other. It did not show GLM-5.2 living entirely inside those boxes.\n\nThe detail that caught my attention was what the next attempt inherited.\n\nWith notes, code and context from previous attempts, the smaller Qwen3.5-9B model's inference-setup success rose from 45% to 61\u201384% in later generations. No weight retraining. And those percentages are setup results, not infection rates.\n\nThe concern is a patient, distributed process that could keep working on poorly protected hardware. Slow progress could still matter if it persists for days.\n\nThe timing estimates and late-2026 capability projection are conditional forecasts\u2014not measured household infections or a guaranteed arrival date.\n\nMy takeaway: separate access, inference and propagation when assessing an agent risk. A demo of one is not proof of all three. Basic device authentication and isolation deserve attention before an impressive speed benchmark does.\n\nThe full analysis, with the experimental boundaries and original diagrams:\n{article_url}",
+    "images": {
+      "linkedin": {
+        "id": "6310274f-8826-4c8d-9a61-bd9021f09c09",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/14/410689bbb4997d49e95f21052023da7ced.png",
+        "alt": "Conceptual illustration of digital slime mold spreading across household connected devices. AI worms at home: slow does not mean harmless. Not a photograph of the experiment or an observed infection.",
+        "source": "public/articles/gusanos-ia-en-casa/hero-en.png"
+      },
+      "x": {
+        "id": "18070151-54c0-4f99-b2a4-d68ffd01c126",
+        "path": "https://postiz.mauriciosuarez.dev/uploads/2026/10/14/a8c53e7e210555f8c88bb866288ceff85.png",
+        "alt": "Ilustraci\u00f3n conceptual de moho digital entre dispositivos conectados del hogar. Gusanos de IA en tu casa: lento no significa inofensivo. No es una foto del experimento ni una infecci\u00f3n observada.",
+        "source": "public/articles/gusanos-ia-en-casa/hero-es.png"
+      }
+    }
+  }
+]
