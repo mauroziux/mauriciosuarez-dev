@@ -144,6 +144,8 @@ Un founder no necesita elegir una tecnología de memoria solo porque el agente p
 
 Un builder necesita que esas responsabilidades sean concretas: referencias mantenidas, observaciones con alcance y permisos que no dependan de que una frase recuperada parezca convincente.
 
+Esto no es solo teoría para mí. En [pi-harness, mi harness de programación](/es/articulos/harness-agentes-cierre-verificado/#la-memoria-del-equipo-vive-en-durable-objects), la memoria del equipo vive en un Durable Object por repositorio y hace que una sesión no empiece de cero. Ese artículo explica *dónde* se guarda; este propone *cuándo* fiarse de lo guardado.
+
 La memoria puede ayudar a continuar. La documentación puede conservar intención y límites. La evidencia puede contrastar un estado. Ninguna de las tres sustituye automáticamente a las otras.
 
 **Recordar el pasado y comprobar el presente son trabajos diferentes. Un agente útil necesita saber cuándo hacer cada uno.**
